@@ -46,7 +46,10 @@ if (Test-Port 8080) {
         exit 1
     }
     Remove-Item $log -Force -ErrorAction SilentlyContinue
-    Start-Process -FilePath $java -ArgumentList @('-jar', "`"$jar`"") -WorkingDirectory $root -WindowStyle Hidden `
+    $startup = ([wmiclass]'Win32_ProcessStartup').CreateInstance()
+$startup.ShowWindow = 0
+$wmiCmd = "cmd.exe /c `"`"$java`" -jar `"$jar`" > `"$log`" 2>&1`""
+$null = ([wmiclass]'Win32_Process').Create($wmiCmd, $root, $startup)
         -RedirectStandardOutput $log -RedirectStandardError (Join-Path $root 'target\app.err.log')
 
     $ok = $false
