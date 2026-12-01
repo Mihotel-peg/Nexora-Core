@@ -1,12 +1,4 @@
 title: 寰序核心 Nexora Core Banking
-description: 寰序核心，只做属于您的私人金库。Java + Spring Boot + MySQL 的网页版模拟银行系统。
+description: 寰序核心，只做属于您的私人金库。Java 17 + Spring Boot 3 + MySQL 8 的网页版模拟银行系统。
 theme: minima
-show_excerpts: false
-
-# 中文页面不需要额外的插件；保持默认的 GitHub Pages 构建
-plugins:
-  - jekyll-relative-links
-
-relative_links:
-  enabled: true
-  collections: false
+header_pages: []
