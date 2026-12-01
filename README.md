@@ -1,5 +1,11 @@
 # 寰序核心 · Nexora Core Banking
 
+> 🔗 **在线演示**：https://today-speaking-joel-statements.trycloudflare.com
+> 🔗 **项目主页**：https://mihotel-peg.github.io/Nexora-Core/
+> 📦 **源码仓库**：https://github.com/Mihotel-peg/Nexora-Core
+>
+> 演示账号：`13900001111` / `Nexora2026` / 交易密码 `135790`
+
 > **寰序核心，只做属于您的私人金库。**
 
 一个可运行的**网页版模拟银行系统**：注册开户（图形验证码 + 短信验证码两轮验证）、双模式登录、
