@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>寰序核心 · Nexora Core Banking</title>
+<meta name="description" content="寰序核心，只做属于您的私人金库。Java 17 + Spring Boot 3 + MySQL 8 的网页版模拟银行系统。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b1220'/><path d='M18 40V24l14 16V24' stroke='%235eead4' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='46' cy='38' r='4' fill='%234f8cff'/></svg>" />
+<style>
+  :root{
+    --bg:#05070d; --ink:#e9eefb; --dim:rgba(233,238,251,.66); --faint:rgba(233,238,251,.42);
+    --line:rgba(255,255,255,.1); --glass:rgba(255,255,255,.055);
+    --mint:#7ef0dd; --blue:#4f8cff; --violet:#a78bfa; --gold:#f2c76b;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:
+      radial-gradient(1100px 700px at 15% -10%, rgba(79,140,255,.2), transparent 60%),
+      radial-gradient(900px 600px at 92% 6%, rgba(167,139,250,.16), transparent 62%),
+      radial-gradient(900px 700px at 50% 108%, rgba(126,240,221,.12), transparent 65%),
+      linear-gradient(180deg,#05070d,#060a13 45%,#05070d);}
+  .bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .bg i:nth-child(1){width:44vw;height:44vw;left:-8vw;top:-12vw;background:radial-gradient(circle,rgba(79,140,255,.7),transparent 62%)}
+  .bg i:nth-child(2){width:38vw;height:38vw;right:-10vw;top:4vh;background:radial-gradient(circle,rgba(167,139,250,.6),transparent 64%)}
+  .bg i:nth-child(3){width:50vw;height:50vw;left:26vw;bottom:-26vw;background:radial-gradient(circle,rgba(126,240,221,.45),transparent 66%)}
+  .grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 0,#000,transparent 78%);opacity:.6}
+
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:26px;padding:16px clamp(18px,4vw,48px);
+    background:rgba(5,7,13,.78);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(126,240,221,.16),rgba(79,140,255,.08));border:1px solid rgba(255,255,255,.12)}
+  .brand b{font-size:14.5px;letter-spacing:.16em}
+  .brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+  nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  nav a{padding:8px 14px;border-radius:999px;font-size:13px;color:var(--dim);transition:.25s var(--ease)}
+  nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  .hero{padding:clamp(56px,9vh,110px) 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;font-size:11px;letter-spacing:.18em;
+    color:var(--dim);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+  h1{margin:22px 0 4px;font-size:clamp(44px,7.4vw,92px);letter-spacing:.08em;line-height:1;
+    background:linear-gradient(96deg,#fff,#d8f7ff 26%,#9be9ff 48%,#8fb4ff 72%,#d9c8ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 40px rgba(79,140,255,.28))}
+  .latin{font-size:11.5px;letter-spacing:.54em;text-transform:uppercase;color:rgba(233,238,251,.55);margin-bottom:24px}
+  .slogan{font-size:clamp(16px,1.9vw,21px);letter-spacing:.05em;margin:0 0 10px}
+  .slogan em{font-style:normal;color:var(--mint)}
+  p.desc{max-width:470px;font-size:13.5px;color:var(--dim);margin:0 0 28px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:550;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);transition:.3s var(--ease)}
+  .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.11)}
+  .btn.primary{background:linear-gradient(120deg,#7ef0dd,#4f8cff 62%,#8f7bff);color:#04101a;font-weight:700;border-color:transparent;
+    box-shadow:0 14px 36px rgba(79,140,255,.34)}
+
+  .shot{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 34px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);background:rgba(255,255,255,.03)}
+  .shot img{display:block;width:100%}
+
+  section.block{padding:clamp(40px,7vh,76px) 0}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mint)}
+  h2{font-size:clamp(24px,3.2vw,36px);margin:14px 0 10px;letter-spacing:-.01em}
+  .lead{color:var(--dim);font-size:13.5px;max-width:620px;margin:0 0 30px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px rgba(0,0,0,.32);transition:.4s var(--ease)}
+  .card:hover{transform:translateY(-5px);border-color:rgba(126,240,221,.3)}
+  .card h3{margin:12px 0 6px;font-size:15.5px}
+  .card p{margin:0;font-size:12.5px;color:var(--dim)}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;letter-spacing:.1em;
+    color:var(--mint);background:rgba(126,240,221,.08);border:1px solid rgba(126,240,221,.26)}
+
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .gallery figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .gallery img{display:block;width:100%}
+  .gallery figcaption{padding:10px 14px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+  th{color:var(--faint);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+  td strong{color:var(--gold)}
+
+  .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .docs a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:13.5px;transition:.3s var(--ease)}
+  .docs a:hover{background:rgba(126,240,221,.08);border-color:rgba(126,240,221,.3)}
+  .docs span{color:var(--faint);font-size:11.5px}
+
+  footer{border-top:1px solid rgba(255,255,255,.07);margin-top:40px;padding:34px 0 60px;color:var(--faint);font-size:12px}
+  footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="grid"></div>
+
+<header>
+  <div class="brand">
+    <span class="mark">
+      <svg viewBox="0 0 32 32" width="24" height="24">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef0dd"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs>
+        <path d="M9 22V10l7 8V10" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22.5" cy="20.5" r="2.2" fill="#7ef0dd"/>
+      </svg>
+    </span>
+    <span><b>寰序核心</b><small>Nexora Core Banking</small></span>
+  </div>
+  <nav>
+    <a href="#features">功能</a>
+    <a href="#shots">界面</a>
+    <a href="#rates">费率</a>
+    <a href="#docs">文档</a>
+    <a href="https://github.com/Mihotel-peg/Nexora-Core" target="_blank" rel="noreferrer">GitHub 仓库</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="badge"><i></i> PRIVATE VAULT · 2026</div>
+      <h1>寰序核心</h1>
+      <div class="latin">Nexora Core Banking</div>
+      <p class="slogan">寰序核心，<em>只做属于您的私人金库</em>。</p>
+      <p class="desc">
+        网页版模拟银行系统：两轮验证开户、双模式登录、6 位交易密码、存取款、四档期限理财、阶梯定价信贷。
+        后端 Java 17 + Spring Boot 3.2 + MySQL 8，前端原生 HTML/CSS/JS 打造液态玻璃交互。
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://today-speaking-joel-statements.trycloudflare.com" target="_blank" rel="noreferrer">在线演示 →</a>
+        <a class="btn" href="https://github.com/Mihotel-peg/Nexora-Core" target="_blank" rel="noreferrer">查看源码</a>
+      </div>
+    </div>
+    <div class="shot"><img src="assets/landing.png" alt="寰序核心首页" /></div>
+  </section>
+
+  <section class="block" id="features">
+    <span class="eyebrow">Services</span>
+    <h2>我们为您提供服务</h2>
+    <p class="lead">从开户到放款，每一项能力都真实落库、可追溯。</p>
+    <div class="cards">
+      <article class="card"><span class="tag">Onboarding</span><h3>两轮验证开户</h3><p>手机号 + 4 字母图形验证码 + 6 位短信验证码，答错即提示「验证码错误」。</p></article>
+      <article class="card"><span class="tag">Access</span><h3>双模式登录</h3><p>手机号 + 密码，或手机号 + 短信验证码，令牌 12 小时有效。</p></article>
+      <article class="card"><span class="tag">Guard</span><h3>6 位交易密码</h3><p>注册后强制设置，两遍一致；所有资金操作服务端二次校验。</p></article>
+      <article class="card"><span class="tag">Deposit</span><h3>多通道存取</h3><p>银行卡、微信、支付宝三路出入金，实时到账、逐笔流水。</p></article>
+      <article class="card"><span class="tag">Wealth</span><h3>四档期限理财</h3><p>3 / 6 / 12 / 36 个月，月利率 0.86%–1.30%，单利计息、到期赎回。</p></article>
+      <article class="card"><span class="tag">Credit</span><h3>阶梯定价信贷</h3><p>10 万以内 6%、100 万以内 4%、更高 3%，线上试算、放款、结清。</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="shots">
+    <span class="eyebrow">Screens</span>
+    <h2>界面一览</h2>
+    <p class="lead">液态玻璃、鼠标视差、阻尼按钮，桌面与移动端自适应。</p>
+    <div class="gallery">
+      <figure><img src="assets/dashboard.png" alt="工作台" /><figcaption>工作台 · 余额与流水</figcaption></figure>
+      <figure><img src="assets/services.png" alt="服务板块" /><figcaption>首页 · 我们为您提供服务</figcaption></figure>
+      <figure><img src="assets/clients.png" alt="权限提示" /><figcaption>合作服务对象 · 权限受限</figcaption></figure>
+      <figure><img src="assets/landing.png" alt="首页" /><figcaption>品牌首页</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" id="rates">
+    <span class="eyebrow">Pricing</span>
+    <h2>费率与规则</h2>
+    <p class="lead">利率与期限按需求固定，服务端单利计算，购买时快照利率。</p>
+    <table>
+      <thead><tr><th>理财产品</th><th>期限</th><th>月利率</th><th>万元到期收益</th></tr></thead>
+      <tbody>
+        <tr><td>寰序 · 季盈</td><td>3 个月</td><td><strong>0.86%</strong></td><td>¥258.00</td></tr>
+        <tr><td>寰序 · 半载</td><td>6 个月</td><td><strong>1.05%</strong></td><td>¥630.00</td></tr>
+        <tr><td>寰序 · 周岁</td><td>12 个月</td><td><strong>1.12%</strong></td><td>¥1,344.00</td></tr>
+        <tr><td>寰序 · 长青</td><td>36 个月</td><td><strong>1.30%</strong></td><td>¥4,680.00</td></tr>
+      </tbody>
+    </table>
+    <div style="height:16px"></div>
+    <table>
+      <thead><tr><th>贷款金额</th><th>年利率</th><th>计息方式</th></tr></thead>
+      <tbody>
+        <tr><td>≤ 100,000 元</td><td><strong>6%</strong></td><td>本金 × 年利率 × 月数 ÷ 12</td></tr>
+        <tr><td>≤ 1,000,000 元</td><td><strong>4%</strong></td><td>同上</td></tr>
+        <tr><td>&gt; 1,000,000 元</td><td><strong>3%</strong></td><td>同上</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="docs">
+    <span class="eyebrow">Documents</span>
+    <h2>开发文档</h2>
+    <p class="lead">架构、接口、数据库、环境与验收记录，全部随代码托管。</p>
+    <div class="docs">
+      <a href="开发文档.html">开发文档 <span>架构 / 技术 / 算法</span></a>
+      <a href="接口文档.html">接口文档 <span>REST API</span></a>
+      <a href="数据库设计.html">数据库设计 <span>9 张表</span></a>
+      <a href="数据库连接说明.html">数据库连接 <span>SQLyog / CLI</span></a>
+      <a href="环境搭建与运行.html">环境搭建 <span>JDK / Maven / MySQL</span></a>
+      <a href="测试记录.html">测试记录 <span>冒烟 + 验收</span></a>
+      <a href="https://github.com/Mihotel-peg/Nexora-Core/blob/main/DEPLOY.md">部署说明 <span>GitHub / 云平台</span></a>
+      <a href="https://github.com/Mihotel-peg/Nexora-Core">源码仓库 <span>GitHub</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>寰序核心 · Nexora Core Banking —— 演示系统，非真实金融机构</span>
+    <span>© 2026 · Java 17 + Spring Boot 3.2 + MySQL 8.4</span>
+  </div>
+</footer>
+</body>
+</html>
