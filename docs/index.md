@@ -11,7 +11,7 @@ title: 寰序核心 Nexora Core Banking
 
 [📦 源码仓库](https://github.com/Mihotel-peg/Nexora-Core) ·
 [🚀 在线演示](https://today-speaking-joel-statements.trycloudflare.com) ·
-[📄 开发文档](开发文档.md)
+[📄 开发文档](开发文档.html)
 
 ![首页](assets/landing.png)
 
@@ -58,10 +58,10 @@ java -jar target/nexora-core-1.0.0.jar
 
 ## 文档导航
 
-- [开发文档](开发文档.md) —— 架构、每个功能用到的技术、算法、安全设计
-- [接口文档](接口文档.md) —— 全部 REST 接口与示例
-- [数据库设计](数据库设计.md) —— 9 张表字段与关系
-- [数据库连接说明](数据库连接说明.md) —— SQLyog / 命令行接入
-- [环境搭建与运行](环境搭建与运行.md) —— 本机环境配置记录
-- [测试记录](测试记录.md) —— 接口冒烟与界面验收
-- [部署说明](DEPLOY.md) —— GitHub 推送与云平台部署
+- [开发文档](开发文档.html) —— 架构、每个功能用到的技术、算法、安全设计
+- [接口文档](接口文档.html) —— 全部 REST 接口与示例
+- [数据库设计](数据库设计.html) —— 9 张表字段与关系
+- [数据库连接说明](数据库连接说明.html) —— SQLyog / 命令行接入
+- [环境搭建与运行](环境搭建与运行.html) —— 本机环境配置记录
+- [测试记录](测试记录.html) —— 接口冒烟与界面验收
+- [部署说明（GitHub）](https://github.com/Mihotel-peg/Nexora-Core/blob/main/DEPLOY.md) —— GitHub 推送与云平台部署
