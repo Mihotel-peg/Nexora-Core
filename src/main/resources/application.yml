@@ -1,0 +1,71 @@
+# =============================================================================
+# 寰序核心 Nexora Core Banking —— 应用配置
+# =============================================================================
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: nexora-core
+
+  # ---------------------------------------------------------------------------
+  # 数据源：本机 MySQL 8.4（端口 3307，避免与本机既有的 3306 实例冲突）
+  # ---------------------------------------------------------------------------
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/nexora_core?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: nexora
+    password: Nexora@2025
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  # ---------------------------------------------------------------------------
+  # JPA / Hibernate：首次启动按实体自动建表（ddl-auto=update），并输出慢 SQL
+  # ---------------------------------------------------------------------------
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+    show-sql: false
+
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+  web:
+    resources:
+      cache:
+        period: 0
+
+# -----------------------------------------------------------------------------
+# 业务参数（可被环境变量覆盖）
+# -----------------------------------------------------------------------------
+nexora:
+  # 演示用固定密钥：生产环境必须改为随机密钥并从环境变量/密管系统注入
+  crypto:
+    aes-key: NexoraCore2026SecretKey0123456789
+  session:
+    # 登录令牌有效期（小时）
+    ttl-hours: 12
+  captcha:
+    # 图形验证码有效期（秒）
+    ttl-seconds: 120
+  sms:
+    # 短信验证码有效期（秒）
+    ttl-seconds: 300
+
+logging:
+  level:
+    root: INFO
+    com.nexora.core: INFO
+    org.hibernate.SQL: WARN

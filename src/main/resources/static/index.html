@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070d" />
+  <title>寰序核心 · Nexora Core Banking</title>
+  <meta name="description" content="寰序核心 Nexora Core Banking —— 只做属于您的私人金库。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b1220'/><path d='M18 40V24l14 16V24' stroke='%235eead4' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='46' cy='38' r='4' fill='%234f8cff'/></svg>" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/glass.css" />
+  <link rel="stylesheet" href="./css/landing.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <!-- 背景：极光光斑 + 噪点 + 网格，营造“液态玻璃”底色 -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="aurora aurora--a"></div>
+    <div class="aurora aurora--b"></div>
+    <div class="aurora aurora--c"></div>
+    <div class="grid-lines"></div>
+    <div class="noise"></div>
+  </div>
+
+  <!-- 顶部导航（落地页/招聘页使用；应用内由侧边栏替代） -->
+  <header class="site-nav" id="siteNav">
+    <a class="brand" href="#/" data-nav>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7ef0dd" />
+              <stop offset="1" stop-color="#4f8cff" />
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="none" stroke="url(#brandGrad)" stroke-width="1.6" opacity="0.7" />
+          <path d="M9 22V10l7 8V10" fill="none" stroke="url(#brandGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="22.5" cy="20.5" r="2.4" fill="#7ef0dd" />
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>寰序核心</strong>
+        <small>Nexora Core Banking</small>
+      </span>
+    </a>
+
+    <nav class="site-nav__links">
+      <a href="#/" data-nav>首页</a>
+      <a href="#join" data-nav>加入我们</a>
+      <a href="#app/wealth" data-nav data-auth-only>理财产品</a>
+    </nav>
+
+    <div class="site-nav__actions">
+      <a class="btn btn--ghost btn--sm" href="#auth/login" data-nav data-guest-only>登录</a>
+      <a class="btn btn--primary btn--sm" href="#auth/register" data-nav data-guest-only>立即开户</a>
+      <a class="btn btn--ghost btn--sm" href="#app/home" data-nav data-auth-only>进入金库</a>
+      <button class="btn btn--ghost btn--sm" id="navLogout" data-auth-only type="button">退出</button>
+    </div>
+  </header>
+
+  <!-- 视图容器：所有页面由 JS 渲染，切换时使用 View Transitions -->
+  <main id="view" class="view" role="main"></main>
+
+  <!-- 弹层根节点：底部抽屉 / 居中对话框 / PIN 键盘 / 轻提示 -->
+  <div id="sheetRoot" class="sheet-root" aria-hidden="true"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

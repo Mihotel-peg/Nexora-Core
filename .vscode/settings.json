@@ -1,0 +1,16 @@
+{
+  "// 说明": "VS Code 工作区配置：把本机 JDK 17 注册给 Java 扩展，避免用到系统默认的 JDK 8",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "E:\\tools\\jdk17",
+      "default": true
+    }
+  ],
+  "java.compile.nullAnalysis.mode": "automatic",
+  "spring-boot.ls.problem.application-properties.unknown-property": "ignore",
+  "files.encoding": "utf8",
+  "files.eol": "\r\n",
+  "editor.formatOnSave": false,
+  "liveServer.settings.donotShowInfoMsg": true
+}

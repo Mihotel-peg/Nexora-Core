@@ -1,0 +1,412 @@
+/* =============================================================================
+   寰序核心 · Nexora Core Banking
+   base.css —— 设计令牌、重置样式、背景光效、顶部导航、通用排版
+   ============================================================================= */
+
+:root {
+  /* 色彩体系：深空底色 + 薄荷/电蓝/紫罗兰三色极光 */
+  --bg: #05070d;
+  --bg-soft: #0a0f1a;
+  --ink: #e9eefb;
+  --ink-dim: rgba(233, 238, 251, 0.66);
+  --ink-faint: rgba(233, 238, 251, 0.42);
+
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.085);
+  --glass-deep: rgba(8, 14, 26, 0.62);
+
+  --mint: #7ef0dd;
+  --blue: #4f8cff;
+  --violet: #a78bfa;
+  --gold: #f2c76b;
+  --rose: #ff8ea3;
+  --green: #58e08f;
+
+  /* 圆角与阴影：iOS 风格的大圆角 + 柔和外阴影 + 内侧高光 */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 34px 90px rgba(0, 0, 0, 0.5);
+
+  /* 动效曲线：iOS 的“阻尼感”来自先快后慢的减速曲线 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --nav-h: 72px;
+  --page-max: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(126, 240, 221, 0.28);
+}
+
+/* 滚动条：细、半透明、圆角 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+  background-clip: content-box;
+}
+
+/* ---------------------------------------------------------------- 背景层 */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 18% -10%, rgba(79, 140, 255, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 92% 8%, rgba(167, 139, 250, 0.16), transparent 62%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(126, 240, 221, 0.12), transparent 65%),
+    linear-gradient(180deg, #05070d 0%, #060a13 45%, #05070d 100%);
+}
+
+/* 极光光斑：缓慢漂浮，是“液态”的底色来源 */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: aurora-float 26s var(--ease-in-out) infinite alternate;
+}
+
+.aurora--a {
+  width: 46vw;
+  height: 46vw;
+  left: -8vw;
+  top: -12vw;
+  background: radial-gradient(circle at 30% 30%, rgba(79, 140, 255, 0.75), transparent 62%);
+}
+
+.aurora--b {
+  width: 40vw;
+  height: 40vw;
+  right: -10vw;
+  top: 6vh;
+  background: radial-gradient(circle at 60% 40%, rgba(167, 139, 250, 0.65), transparent 64%);
+  animation-delay: -9s;
+}
+
+.aurora--c {
+  width: 52vw;
+  height: 52vw;
+  left: 24vw;
+  bottom: -26vw;
+  background: radial-gradient(circle at 50% 50%, rgba(126, 240, 221, 0.5), transparent 66%);
+  animation-delay: -16s;
+}
+
+@keyframes aurora-float {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+  100% { transform: translate3d(-3vw, -2vh, 0) scale(0.96); }
+}
+
+/* 细网格：科技感，但压得很暗 */
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+  opacity: 0.5;
+}
+
+/* 噪点：给玻璃加一点“磨砂颗粒”，避免大面积纯色发塑料光 */
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ------------------------------------------------------------------ 导航 */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 clamp(18px, 4vw, 48px);
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.82), rgba(5, 7, 13, 0.25));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+}
+
+.site-nav.is-scrolled {
+  background: rgba(5, 7, 13, 0.9);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-nav.is-hidden {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, rgba(126, 240, 221, 0.16), rgba(79, 140, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__text strong {
+  font-size: 15px;
+  letter-spacing: 0.16em;
+}
+
+.brand__text small {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.site-nav__links a {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  color: var(--ink-dim);
+  transition: color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+}
+
+.site-nav__links a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------ 通用容器 */
+
+.view {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  outline: none;
+}
+
+.page {
+  width: min(var(--page-max), calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) 0 96px;
+}
+
+.page--narrow {
+  width: min(520px, calc(100% - 32px));
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mint));
+}
+
+.muted {
+  color: var(--ink-dim);
+}
+
+.faint {
+  color: var(--ink-faint);
+}
+
+.mono {
+  font-family: "SF Mono", ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 10%, #a9f5e7 48%, #8fb4ff 78%, #cbb8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 页面切换：View Transitions 优先，回退到 CSS 动画 */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease-out);
+}
+
+.view-enter {
+  animation: view-in 0.5s var(--ease-out) both;
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.995); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 可访问性：尊重系统的“减少动态效果”设置 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 移动端：导航收窄 */
+@media (max-width: 860px) {
+  :root { --nav-h: 62px; }
+  .site-nav { gap: 12px; padding: 0 16px; }
+  .site-nav__links { display: none; }
+  .brand__text small { display: none; }
+  .site-nav__actions .btn--ghost { display: none; }
+  .page { width: calc(100% - 28px); padding-bottom: 120px; }
+}

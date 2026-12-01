@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "启动 Nexora Core（8080）",
+      "request": "launch",
+      "mainClass": "com.nexora.core.NexoraCoreApplication",
+      "projectName": "nexora-core",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "JAVA_HOME": "E:\\tools\\jdk17"
+      }
+    },
+    {
+      "type": "java",
+      "name": "启动（开发模式：静态资源读源码目录）",
+      "request": "launch",
+      "mainClass": "com.nexora.core.NexoraCoreApplication",
+      "projectName": "nexora-core",
+      "cwd": "${workspaceFolder}",
+      "args": "--spring.web.resources.static-locations=file:${workspaceFolder}/src/main/resources/static/,classpath:/static/",
+      "env": {
+        "JAVA_HOME": "E:\\tools\\jdk17"
+      }
+    }
+  ]
+}
