@@ -122,6 +122,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start-app.ps1
 
 ## 6. 文档
 
+- [`docs/启动与公网访问说明书.md`](docs/启动与公网访问说明书.md) —— **每次怎么启动**、公网地址怎么来、排错与固定域名方案
 - [`docs/开发文档.md`](docs/开发文档.md) —— 架构、**每个功能用到的技术**、接口、算法、安全设计、代码标注索引
 - [`docs/接口文档.md`](docs/接口文档.md) —— 全部 REST 接口与示例
 - [`docs/数据库设计.md`](docs/数据库设计.md) —— 9 张表的字段与关系
