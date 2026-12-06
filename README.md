@@ -1,6 +1,6 @@
 # 寰序核心 · Nexora Core Banking
 
-> 🔗 **在线演示**：https://today-speaking-joel-statements.trycloudflare.com
+> 🔗 **在线演示**：https://conventions-authentic-historical-understanding.trycloudflare.com
 > 🔗 **项目主页**：https://mihotel-peg.github.io/Nexora-Core/
 > 📦 **源码仓库**：https://github.com/Mihotel-peg/Nexora-Core
 >
